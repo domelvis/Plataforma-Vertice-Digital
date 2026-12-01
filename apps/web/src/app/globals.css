@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Identidade Vértice: preto profundo, azul-marinho, azul elétrico, branco e ciano. */
+@theme {
+  --color-ink: #02040c;
+  --color-navy-950: #050a1f;
+  --color-navy-900: #0a1240;
+  --color-navy-800: #101c63;
+  --color-azure: #2563eb;
+  --color-azure-400: #4f8bff;
+  --color-cyan: #22d3ee;
+  --color-cyan-300: #67e8f9;
+  --color-line: rgb(255 255 255 / 0.09);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+}
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+
+body {
+  background: var(--color-ink);
+  color: #e6ecff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+::selection { background: rgb(34 211 238 / 0.3); }
+
+@utility glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(14px);
+}
+
+@utility text-gradient {
+  background: linear-gradient(90deg, #4f8bff 0%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fundo de "blocos arredondados" em grade (referência visual do briefing). */
+@utility grid-blocks {
+  --s: 84px;
+  background-image:
+    linear-gradient(to right, rgb(79 139 255 / 0.10) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(79 139 255 / 0.10) 1px, transparent 1px);
+  background-size: var(--s) var(--s);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 100%);
+}
+
+@utility glow-ring {
+  box-shadow: 0 0 0 1px rgb(34 211 238 / 0.35), 0 0 40px -6px rgb(34 211 238 / 0.45);
+}
+
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
