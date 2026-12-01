@@ -3,6 +3,8 @@ from datetime import timedelta
 from django.db.models import Count, Sum
 from django.db.models.functions import TruncDate
 from django.utils import timezone
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -18,6 +20,9 @@ class OverviewView(APIView):
 
     permission_classes = [IsStaffRole]
 
+    @extend_schema(
+        responses={200: OpenApiResponse(response=OpenApiTypes.OBJECT, description="Indicadores agregados do painel.")},
+    )
     def get(self, request):
         since = timezone.now() - timedelta(days=29)
         leads_by_status = dict(Lead.objects.values_list("status").annotate(n=Count("id")).order_by())

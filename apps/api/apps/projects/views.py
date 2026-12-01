@@ -30,15 +30,21 @@ class ProjectViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         qs = Project.objects.select_related("customer").prefetch_related("tasks__assignee")
-        user = self.request.user
-        if user.is_staff_role:
+        if getattr(self, "swagger_fake_view", False):
+            return qs.none()
+        user = getattr(self.request, "user", None)
+        if not user or not getattr(user, "is_authenticated", False):
+            return qs.none()
+        if getattr(user, "is_staff_role", False):
             return qs
         # Isolamento de dados: o cliente enxerga apenas projetos do seu cadastro.
         return qs.filter(customer__user=user)
 
     def get_serializer_class(self):
-        user = self.request.user
-        if not user.is_staff_role:
+        if getattr(self, "swagger_fake_view", False):
+            return ProjectSerializer
+        user = getattr(self, "request", None) and getattr(self.request, "user", None)
+        if not user or not getattr(user, "is_authenticated", False) or not getattr(user, "is_staff_role", False):
             return ClientProjectSerializer
         return ProjectDetailSerializer if self.action == "retrieve" else ProjectSerializer
 

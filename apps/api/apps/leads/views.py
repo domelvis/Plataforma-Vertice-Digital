@@ -4,6 +4,8 @@ from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework.views import APIView
 
 from apps.customers.serializers import CustomerSerializer
@@ -64,6 +66,10 @@ class LeadIngestView(APIView):
     authentication_classes: list = []
     throttle_classes: list = []
 
+    @extend_schema(
+        request=IngestLeadSerializer,
+        responses={201: OpenApiResponse(response=OpenApiTypes.OBJECT, description="Lead criado com sucesso.")},
+    )
     def post(self, request):
         serializer = IngestLeadSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
