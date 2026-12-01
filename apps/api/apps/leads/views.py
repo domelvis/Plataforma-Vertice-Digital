@@ -1,16 +1,16 @@
 from django.db import transaction
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
-from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework.views import APIView
 
 from apps.customers.serializers import CustomerSerializer
 from apps.notifications.tasks import notify_new_lead
-from common.permissions import HasInternalToken, IsStaffRole
+from common.permissions import HasInternalToken, IsAdminOrStaffReadOnly, IsAdminRole
 
 from .models import Lead
 from .serializers import IngestLeadSerializer, LeadCreateSerializer, LeadSerializer
@@ -24,7 +24,7 @@ def _create_and_notify(serializer) -> Lead:
 
 
 class LeadViewSet(viewsets.ModelViewSet):
-    """POST é público (formulário do site, com throttle); todo o resto é restrito à equipe."""
+    """POST é público (formulário do site, com throttle); leitura é da equipe e escrita/exclusão é exclusiva do Admin."""
 
     queryset = Lead.objects.select_related("assigned_to", "customer")
     filterset_fields = ["status", "source", "assigned_to"]
@@ -34,7 +34,9 @@ class LeadViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action == "create":
             return [AllowAny()]
-        return [IsStaffRole()]
+        if self.action == "convert":
+            return [IsAdminRole()]
+        return [IsAdminOrStaffReadOnly()]
 
     def get_throttles(self):
         if self.action == "create":
@@ -54,7 +56,7 @@ class LeadViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=["post"])
     def convert(self, request, pk=None):
-        """Converte o lead em cliente."""
+        """Converte o lead em cliente (exclusivo do Administrador)."""
         customer = convert_lead_to_customer(self.get_object())
         return Response(CustomerSerializer(customer).data, status=status.HTTP_201_CREATED)
 

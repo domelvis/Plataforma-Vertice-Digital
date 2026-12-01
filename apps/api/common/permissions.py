@@ -1,5 +1,27 @@
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
+from apps.accounts.models import Role
+
+
+class IsAdminRole(BasePermission):
+    """Acesso exclusivo ao Administrador (role=admin ou is_superuser)."""
+
+    def has_permission(self, request, view) -> bool:
+        user = request.user
+        return bool(user and user.is_authenticated and (user.role == Role.ADMIN or user.is_superuser))
+
+
+class IsAdminOrStaffReadOnly(BasePermission):
+    """Equipe interna pode consultar; apenas Administrador pode criar, editar ou excluir."""
+
+    def has_permission(self, request, view) -> bool:
+        user = request.user
+        if not (user and user.is_authenticated and user.is_staff_role):
+            return False
+        if request.method in SAFE_METHODS:
+            return True
+        return bool(user.role == Role.ADMIN or user.is_superuser)
+
 
 class IsStaffRole(BasePermission):
     """Equipe interna (admin, gerente, membro)."""

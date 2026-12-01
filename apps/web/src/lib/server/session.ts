@@ -29,3 +29,10 @@ export async function requireStaff(): Promise<User> {
   if (user.role === "client") redirect("/portal");
   return user;
 }
+
+export async function requireAdmin(): Promise<User> {
+  const user = await requireUser();
+  if (user.role === "client") redirect("/portal");
+  if (user.role !== "admin") redirect("/admin");
+  return user;
+}

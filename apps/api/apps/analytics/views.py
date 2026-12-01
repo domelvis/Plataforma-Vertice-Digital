@@ -5,6 +5,7 @@ from django.db.models.functions import TruncDate
 from django.utils import timezone
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiResponse, extend_schema
+from rest_framework import serializers, viewsets
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -12,7 +13,9 @@ from apps.blog.models import Post, PostStatus
 from apps.customers.models import Customer
 from apps.leads.models import Lead, LeadStatus
 from apps.projects.models import Project, Proposal, ProposalStatus
-from common.permissions import IsStaffRole
+from common.permissions import IsAdminRole, IsStaffRole
+
+from .models import AuditLog
 
 
 class OverviewView(APIView):
@@ -56,3 +59,30 @@ class OverviewView(APIView):
                 "leads_last_30_days": [{"date": d["day"].isoformat(), "count": d["n"]} for d in daily],
             }
         )
+
+
+class AuditLogSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AuditLog
+        fields = [
+            "id",
+            "created_at",
+            "actor_email",
+            "method",
+            "path",
+            "status_code",
+            "ip_address",
+            "user_agent",
+            "payload_summary",
+        ]
+
+
+class AuditLogViewSet(viewsets.ReadOnlyModelViewSet):
+    """Histórico imutável de requisições mutáveis. Acesso exclusivo ao Administrador."""
+
+    queryset = AuditLog.objects.all()
+    serializer_class = AuditLogSerializer
+    permission_classes = [IsAdminRole]
+    filterset_fields = ["method", "status_code", "actor_email"]
+    search_fields = ["path", "actor_email", "ip_address"]
+    ordering_fields = ["created_at", "status_code"]

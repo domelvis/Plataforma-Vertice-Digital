@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, FolderKanban, LayoutDashboard, LogOut, Users, UserSquare2, type LucideIcon } from "lucide-react";
+import { Bot, FolderKanban, LayoutDashboard, LogOut, ShieldAlert, Users, UserSquare2, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Logo } from "@/components/site/logo";
@@ -20,6 +20,7 @@ export const ADMIN_NAV: NavItem[] = [
   { href: "/admin/clientes", label: "Clientes", icon: UserSquare2 },
   { href: "/admin/projetos", label: "Projetos", icon: FolderKanban },
   { href: "/admin/assistente", label: "Assistente IA", icon: Bot },
+  { href: "/admin/auditoria", label: "Auditoria", icon: ShieldAlert },
 ];
 
 export const PORTAL_NAV: NavItem[] = [
