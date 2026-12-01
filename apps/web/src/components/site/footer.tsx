@@ -28,7 +28,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line py-5 text-center text-xs text-white/40">
-        © {new Date().getFullYear()} Vértice Digital. Todos os direitos reservados a Elvis Marcelo.
+        © {new Date().getFullYear()} Vértice Digital. Todos os direitos reservados.
       </div>
     </footer>
   );
