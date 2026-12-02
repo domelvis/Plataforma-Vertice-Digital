@@ -14,6 +14,7 @@ export function Footer() {
         <nav aria-label="Rodapé" className="text-sm">
           <p className="mb-3 font-medium text-white">Empresa</p>
           <ul className="space-y-2 text-white/55">
+            <li><Link className="hover:text-cyan" href="/sobre">Sobre</Link></li>
             <li><Link className="hover:text-cyan" href="/servicos">Serviços</Link></li>
             <li><Link className="hover:text-cyan" href="/portfolio">Portfólio</Link></li>
             <li><Link className="hover:text-cyan" href="/blog">Blog</Link></li>

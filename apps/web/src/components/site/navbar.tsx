@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
 const LINKS = [
+  { href: "/sobre", label: "Sobre" },
   { href: "/servicos", label: "Serviços" },
   { href: "/portfolio", label: "Portfólio" },
   { href: "/blog", label: "Blog" },
