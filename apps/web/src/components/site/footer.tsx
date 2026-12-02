@@ -17,6 +17,8 @@ export function Footer() {
             <li><Link className="hover:text-cyan" href="/servicos">Serviços</Link></li>
             <li><Link className="hover:text-cyan" href="/portfolio">Portfólio</Link></li>
             <li><Link className="hover:text-cyan" href="/blog">Blog</Link></li>
+            <li><Link className="hover:text-cyan" href="/privacidade">Privacidade (LGPD)</Link></li>
+            <li><Link className="hover:text-cyan" href="/termos">Termos de Uso</Link></li>
           </ul>
         </nav>
         <div className="text-sm">

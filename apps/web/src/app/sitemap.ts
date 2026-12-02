@@ -10,7 +10,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     safe(getPosts(), []),
     safe(getServices(), []),
   ]);
-  const statics = ["", "/servicos", "/portfolio", "/blog", "/contato"].map((p) => ({ url: `${SITE}${p}` }));
+  const statics = ["", "/servicos", "/portfolio", "/blog", "/contato", "/privacidade", "/termos"].map((p) => ({
+    url: `${SITE}${p}`,
+  }));
   return [
     ...statics,
     ...cases.map((c) => ({ url: `${SITE}/portfolio/${c.slug}` })),
